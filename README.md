@@ -1,5 +1,14 @@
 # WhenWorks
 
+> **Shelved (December 2026).** Not deployed and not maintained. Consumer audience does not fit the NimblePanda Pro agency bundle, and the market is crowded with free tools (Doodle, When2meet, Rallly).
+>
+> **Do not deploy as-is.** Before any revival:
+> - The `ww_` RLS policies in `supabase/schema.sql` allow the public anon key to read, write and delete everything. Drop them and route all access through the API with the service role key.
+> - The API routes have no organiser auth: `GET /api/events` lists every event with attendee emails and tokens, and any event can be edited or deleted by id. Add a per-event secret organiser key.
+> - Invite and join forms send email to any address. Add Turnstile and per-event caps before going public.
+> - Use its own Supabase project (or Cloudflare D1), not the shared nimblepanda one, to protect Disk IO.
+> - Add a privacy page and auto-delete events after ~90 days (UK GDPR).
+
 Collaborative scheduling that finds the best date for any group.
 
 ---
